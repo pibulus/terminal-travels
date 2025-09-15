@@ -1,28 +1,29 @@
 # IF Library
 
-### 30 text adventures + a terminal launcher with soul
+### 15 free text adventures + a terminal launcher with soul
 
 ## Why this exists
 
 Interactive fiction is scattered across ancient FTP servers, university archives, and random corners of the internet. Getting these games to run means wrestling with different interpreters, finding compatible versions, and navigating 40 years of file formats.
 
-These aren't just games - they're the birth of narrative computing. Zork taught computers to understand sentences. Trinity dealt with nuclear war while Reagan was president. Photopia made people cry using only text.
+These aren't just games - they're the birth of narrative computing. Zork taught computers to understand sentences. Photopia made people cry using only text. Spider and Web invented the unreliable narrator in games.
 
 But finding and playing them today? Pain in the ass.
 
-So I bundled the best 30 games, wrote a nice launcher, and made it work with one command. These games deserve to be played, not hunted down like archaeological artifacts.
+So I bundled the best FREE games (no legal grey areas here), wrote a nice launcher, and made it work with one command. These games deserve to be played, not hunted down like archaeological artifacts.
 
 ---
 
 ## 🎮 What you get
 
 ```bash
-• 30 hand-picked games that still slap
+• 15 hand-picked FREE games that still slap
 • Terminal UI that looks good and works everywhere
 • One-command install (macOS/Linux)
 • Rainbow headers via lolcat
 • Loading animations because waiting should be fun
 • Zero config, zero Docker, zero bullshit
+• 100% legal, all explicitly freeware
 ```
 
 ---
@@ -46,52 +47,47 @@ if-library
 
 ## 🌈 The Launcher Experience
 
-When you type `if-library`, you get a rainbow-gradient title, cyan selection highlights, and a clean menu of 30 games with custom emojis. Navigate with arrow keys, hit enter to play. The launcher remembers your last played game and shows loading animations while games boot up.
+When you type `if-library`, you get a rainbow-gradient title, cyan selection highlights, and a clean menu of games with custom emojis. Navigate with arrow keys, hit enter to play. The launcher remembers your last played game and shows loading animations while games boot up.
 
 ```
 ╭─────────────────────────────────────────────╮
-│          ◆ 30 GAMES LOADED ◆               │
+│          ◆ 15 GAMES LOADED ◆               │
 ╰─────────────────────────────────────────────╯
 
 🎲 Select your adventure:
-▶▶ 👑 Zork I: The Great Underground Empire (1980)
-   🧙 Zork II: The Wizard of Frobozz (1981)
-   ⚔️ Zork III: The Dungeon Master (1982)
-   🚀 Hitchhiker's Guide to the Galaxy (1984)
+▶▶ 🐷 Lost Pig (2007)
+   🌈 Photopia (1998)
+   🕷️ Spider and Web (1998)
+   🐒 Counterfeit Monkey (2012)
    [... more games ...]
 ```
 
 ---
 
-## 📚 The Collection
+## 📚 The Collection (All 100% Legal Freeware)
 
-### INFOCOM CLASSICS
-👑 **Zork I-III** — The legendary underground empire
-🚀 **Hitchhiker's Guide** — Douglas Adams' sci-fi masterpiece
-🤖 **Planetfall** — Your best friend is a robot
-☢️ **Trinity** — Cold War time travel mindfuck
-🌟 **Wishbringer** — Infocom's "easy" game (it's not)
-🏰 **Dungeon** — The original mainframe Zork
-
-### MODERN CLASSICS
-🌊 **Anchorhead** — Lovecraft horror perfection
-🌈 **Photopia** — Interactive poetry about light
-🐷 **Lost Pig** — Grunk. That's it. That's the tweet
-🕷️ **Spider and Web** — Unreliable narrator inception
-💜 **Violet** — Your girlfriend vs your procrastination
-🌑 **Shade** — One room, infinite paranoia
+### MODERN MASTERPIECES
+🐷 **Lost Pig** (2007) — Grunk. That's it. That's the tweet
+🌈 **Photopia** (1998) — Interactive poetry about light and loss
+🕷️ **Spider and Web** (1998) — Unreliable narrator inception
+💜 **Violet** (2008) — Your girlfriend vs your procrastination
+🌑 **Shade** (2000) — One room, infinite paranoia
+🐒 **Counterfeit Monkey** (2012) — Wordplay: The Game
 
 ### CONTEMPORARY GEMS
-🪄 **The Wizard Sniffer** — Fantasy comedy gold
-👻 **What Heart Heard** — Emily Short brilliance
-😈 **Dr Ludwig & the Devil** — Faustian bargain simulator
-🎨 **Coloratura** — You're the alien (finally!)
-🔄 **Repeat the Ending** — Meta therapy session
-🌃 **Slouching Towards Bedlam** — Victorian steampunk madness
-🐒 **Counterfeit Monkey** — Wordplay: The Game
-♾️ **Endless, Nameless** — Sisyphean nightmare fuel
+🪄 **The Wizard Sniffer** (2017) — Fantasy comedy gold
+🎨 **Coloratura** (2013) — You're the alien (finally!)
+😈 **Dr Ludwig and the Devil** (2023) — Faustian bargain simulator
+🔄 **Repeat the Ending** (2023) — Meta therapy session
+🌃 **Slouching Towards Bedlam** (2003) — Victorian steampunk madness
+♾️ **Endless, Nameless** (2019) — Sisyphean nightmare fuel
 
-Every game hand-picked. No filler. No "historically important but boring" games. Just the good shit.
+### CLASSIC GEMS
+🌊 **Anchorhead** (1998) — Lovecraft horror perfection
+🏰 **Dungeon** (1979) — The original MIT mainframe Zork
+🚗 **Pick Up the Phone Booth and Die** (2001) — Exactly what it says
+
+Every game hand-picked and legally free. No abandonware, no grey areas, just legitimately free interactive fiction.
 
 ---
 
@@ -130,6 +126,28 @@ Every game hand-picked. No filler. No "historically important but boring" games.
 
 ---
 
+## 🎮 Want More Games?
+
+### Get the Classics Legally
+- **[GOG.com](https://www.gog.com)** — Sells legal Zork Anthology and other Infocom games
+- **[Steam](https://store.steampowered.com)** — Has various classic IF collections
+- **[itch.io](https://itch.io/games/tag-interactive-fiction)** — Tons of modern IF, many free
+
+### Discover More Free IF
+- **[IFDB](https://ifdb.org)** — The Interactive Fiction Database
+- **[IFComp](https://ifcomp.org)** — Annual competition, all entries free
+- **[IFArchive](https://ifarchive.org)** — Massive collection of free games
+
+### Add Your Own Games
+Drop game files in the appropriate folder:
+- Z-Machine games (.z3/.z5/.z8) → `games/z-machine/`
+- Glulx games (.gblorb/.ulx) → `games/glulx/`
+- TADS games (.t3) → `games/tads/`
+
+The launcher auto-detects new games.
+
+---
+
 ## 🔧 Technical Details
 
 <details>
@@ -140,9 +158,9 @@ my-if-library/
 ├── install.sh       # Smart installer
 ├── if-library       # The launcher
 ├── games/
-│   ├── z-machine/   # .z3/.z5/.z8 files (Infocom era)
-│   ├── glulx/       # .gblorb/.ulx files (modern IF)
-│   └── tads/        # .t3 files (TADS games)
+│   ├── z-machine/   # .z3/.z5/.z8 files
+│   ├── glulx/       # .gblorb/.ulx files
+│   └── tads/        # .t3 files
 └── README.md        # You are here
 ```
 </details>
@@ -154,44 +172,32 @@ Auto-installed by the installer:
 - `gum` — Charm's TUI framework for menus
 - `figlet` — ASCII art text generation
 - `lolcat` — Rainbow gradient engine
-- `frotz` — Z-Machine interpreter (Infocom games)
-- `glulxe` — Glulx interpreter (modern IF)
-</details>
-
-<details>
-<summary><b>Adding Your Own Games</b></summary>
-
-Drop game files in the appropriate folder:
-- Z-Machine games (.z3/.z5/.z8) → `games/z-machine/`
-- Glulx games (.gblorb/.ulx) → `games/glulx/`
-- TADS games (.t3) → `games/tads/`
-
-The launcher auto-detects new games. Known games get custom emojis and descriptions, unknown games get generic ones.
+- `frotz` — Z-Machine interpreter
+- `glulxe` — Glulx interpreter
 </details>
 
 ---
 
-## Why These 30?
+## Why These 15?
 
-I went through hundreds of IF games to find these. They're here because they:
+I chose games that are:
+- **Legally free** — All explicitly released as freeware
+- **Still amazing** — Games that hold up today
+- **Parser-friendly** — No guess-the-verb nightmares
+- **Respectful** — No mazes, no sudden deaths
+- **Memorable** — Stories that stick with you
 
-- Still feel fresh today
-- Have parsers that actually work
-- Tell stories that stick with you
-- Respect your time (no mazes, no sudden deaths)
-- Make you want to tell someone about them
-
-Some are famous, some are hidden gems, all are worth your evening.
+This collection spans 25 years of IF evolution, from Anchorhead's 1998 Lovecraft horror to Dr Ludwig's 2023 comedy gold.
 
 ---
 
 ## That's it
 
-Simple project: good games, nice launcher, zero friction.
+Simple project: free games, nice launcher, zero friction, 100% legal.
 
 Clone it. Run it. Enjoy some interactive fiction.
 
-If you find cool games I missed, let me know. If something breaks, PRs welcome.
+If you find cool free games I missed, let me know. If something breaks, PRs welcome.
 
 ---
 

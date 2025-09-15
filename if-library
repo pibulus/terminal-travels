@@ -26,40 +26,27 @@ get_nice_title() {
     local key=$(basename "$file" | sed 's/\.[^.]*$//')
 
     case "$key" in
-        # Classic Infocom
-        zork1) echo "👑 Zork I: The Great Underground Empire (1980)" ;;
-        zork2) echo "🧙 Zork II: The Wizard of Frobozz (1981)" ;;
-        zork3) echo "⚔️ Zork III: The Dungeon Master (1982)" ;;
-        hhgttg) echo "🚀 Hitchhiker's Guide to the Galaxy (1984)" ;;
-        trinity) echo "☢️ Trinity (1986)" ;;
-        planetfall) echo "🤖 Planetfall (1983)" ;;
-        amfv) echo "🧠 A Mind Forever Voyaging (1985)" ;;
-        wishbringer) echo "🌟 Wishbringer (1985)" ;;
-        zdungeon) echo "🏰 Dungeon (1979)" ;;
-
-        # Modern classics
-        anchorhead) echo "🌊 Anchorhead (1998)" ;;
+        # Legal Freeware Games Only
+        # Modern Masterpieces
+        lostpig|lost-pig) echo "🐷 Lost Pig (2007)" ;;
         photopia) echo "🌈 Photopia (1998)" ;;
-        shade) echo "🌑 Shade (2000)" ;;
+        spider|spider-and-web) echo "🕷️ Spider and Web (1998)" ;;
         violet) echo "💜 Violet (2008)" ;;
-        lostpig) echo "🐷 Lost Pig (2007)" ;;
-        spider) echo "🕷️ Spider and Web (1998)" ;;
-        galatea) echo "🗿 Galatea (2000)" ;;
-        counterfeit-monkey) echo "🐒 Counterfeit Monkey (2012)" ;;
-        slouching-towards-bedlam) echo "🌃 Slouching Towards Bedlam (2003)" ;;
+        shade) echo "🌑 Shade (2000)" ;;
+        counterfeit-monkey|counterfeit_monkey) echo "🐒 Counterfeit Monkey (2012)" ;;
+
+        # Contemporary Gems
+        the-wizard-sniffer|wizard-sniffer) echo "🪄 The Wizard Sniffer (2017)" ;;
         coloratura) echo "🎨 Coloratura (2013)" ;;
+        dr-ludwig-and-the-devil|dr_ludwig) echo "😈 Dr Ludwig and the Devil (2023)" ;;
+        repeat-the-ending|repeat_ending) echo "🔄 Repeat the Ending (2023)" ;;
+        slouching-towards-bedlam|slouching_bedlam) echo "🌃 Slouching Towards Bedlam (2003)" ;;
+        endless-nameless|endless_nameless) echo "♾️ Endless, Nameless (2019)" ;;
 
-        # Z-Machine games
-        endless-nameless) echo "♾️ Endless, Nameless (2016)" ;;
-
-        # TADS games
-        according-to-cain) echo "📖 According to Cain (2014)" ;;
-
-        # Glulx games
-        the-wizard-sniffer) echo "🪄 The Wizard Sniffer (2017)" ;;
-        what-heart-heard-of-ghost-guessed) echo "👻 What Heart Heard Of, Ghost Guessed (2017)" ;;
-        dr-ludwig-and-the-devil) echo "😈 Dr. Ludwig and the Devil (2013)" ;;
-        repeat-ending) echo "🔄 Repeat Ending (2012)" ;;
+        # Classic Gems
+        anchorhead) echo "🌊 Anchorhead (1998)" ;;
+        dungeon|zdungeon) echo "🏰 Dungeon (1979)" ;;
+        pick-up-the-phone-booth-and-die|phone-booth|putpbad) echo "🚗 Pick Up the Phone Booth and Die (2001)" ;;
 
         # Default: Better capitalization for unknown games
         *)
