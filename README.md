@@ -178,24 +178,24 @@ Drop files in the right folder. They show up automatically. The launcher uses em
 
 ## Why these games?
 
-Because most "best IF" lists are written by people who think _Suspended_ is fun. These games are:
-- Actually engaging
-- Parser works most of the time
-- No "guess the verb" bullshit (mostly)
-- Genuine creative expression, not tech demos
-- The kind of games that make you text your friends at 2am about what just happened
+I went through hundreds of IF games to find these 30. They're here because they:
+- Still feel fresh and engaging today
+- Have parsers that actually understand what you're trying to do
+- Tell stories that stick with you
+- Respect your time (no mazes, no instant deaths)
+- Make you want to share them with someone
 
-This isn't about preservation or history. It's about games that are still worth playing in 2024.
+Some are classics, some are hidden gems. All of them are worth your evening.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## That's it
 
-No roadmap. No feature requests. No Discord server.
+Simple project, simple goal: good games, nice launcher, zero friction.
 
-Just clone it, run it, play some games.
+Clone it, run it, enjoy some interactive fiction.
 
-If something's broken, fix it and send a PR. If you hate my game choices, fork it and make your own.
+If you find cool games I missed, let me know. If something breaks, PRs welcome. If you want different features, fork away and make it yours.
 
 ```
 ░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░
