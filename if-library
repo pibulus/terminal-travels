@@ -1,0 +1,326 @@
+#!/usr/bin/env bash
+
+# 🎮 Interactive Fiction Library
+# A simple, beautiful game launcher for classic IF games
+
+set -euo pipefail
+
+# Configuration - auto-detect script location
+readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly IF_DIR="${IF_DIR:-$SCRIPT_DIR/games}"
+# No save/stats files needed
+
+# Colors
+readonly PURPLE=213    # Main accent
+readonly CYAN=51       # Secondary
+readonly YELLOW=220    # Highlights
+readonly RED=196       # Errors
+readonly GREY=245      # Subdued
+readonly GREEN=120     # Success
+readonly PINK=205      # Retro accent
+readonly BLUE=33       # Info
+
+# Simple game titles - just what we need for display
+get_nice_title() {
+    local file="$1"
+    local key=$(basename "$file" | sed 's/\.[^.]*$//')
+
+    case "$key" in
+        # Classic Infocom
+        zork1) echo "👑 Zork I: The Great Underground Empire (1980)" ;;
+        zork2) echo "🧙 Zork II: The Wizard of Frobozz (1981)" ;;
+        zork3) echo "⚔️ Zork III: The Dungeon Master (1982)" ;;
+        hhgttg) echo "🚀 Hitchhiker's Guide to the Galaxy (1984)" ;;
+        trinity) echo "☢️ Trinity (1986)" ;;
+        planetfall) echo "🤖 Planetfall (1983)" ;;
+        amfv) echo "🧠 A Mind Forever Voyaging (1985)" ;;
+        wishbringer) echo "🌟 Wishbringer (1985)" ;;
+        zdungeon) echo "🏰 Dungeon (1979)" ;;
+
+        # Modern classics
+        anchorhead) echo "🌊 Anchorhead (1998)" ;;
+        photopia) echo "🌈 Photopia (1998)" ;;
+        shade) echo "🌑 Shade (2000)" ;;
+        violet) echo "💜 Violet (2008)" ;;
+        lostpig) echo "🐷 Lost Pig (2007)" ;;
+        spider) echo "🕷️ Spider and Web (1998)" ;;
+        galatea) echo "🗿 Galatea (2000)" ;;
+        counterfeit-monkey) echo "🐒 Counterfeit Monkey (2012)" ;;
+        slouching-towards-bedlam) echo "🌃 Slouching Towards Bedlam (2003)" ;;
+        coloratura) echo "🎨 Coloratura (2013)" ;;
+
+        # Z-Machine games
+        endless-nameless) echo "♾️ Endless, Nameless (2016)" ;;
+
+        # TADS games
+        according-to-cain) echo "📖 According to Cain (2014)" ;;
+
+        # Glulx games
+        the-wizard-sniffer) echo "🪄 The Wizard Sniffer (2017)" ;;
+        what-heart-heard-of-ghost-guessed) echo "👻 What Heart Heard Of, Ghost Guessed (2017)" ;;
+        dr-ludwig-and-the-devil) echo "😈 Dr. Ludwig and the Devil (2013)" ;;
+        repeat-ending) echo "🔄 Repeat Ending (2012)" ;;
+
+        # Default: Better capitalization for unknown games
+        *)
+            # Replace hyphens and underscores with spaces
+            # Capitalize each word properly
+            local title=$(echo "$key" | sed 's/[-_]/ /g' | awk '{for(i=1;i<=NF;i++){$i=toupper(substr($i,1,1)) tolower(substr($i,2))}}1')
+            echo "🎯 $title"
+            ;;
+    esac
+}
+
+
+
+find_games() {
+    find "$IF_DIR" -type f \
+        \( -name "*.z[0-9]" -o -name "*.gblorb" -o -name "*.ulx" \
+           -o -name "*.zblorb" -o -name "*.blorb" -o -name "*.t3" \) \
+        2>/dev/null | sort
+}
+
+show_header() {
+    clear
+    # Use cached game count from main()
+    local total_games="$1"
+
+    # Add some space at the top
+    echo
+    echo
+
+    # Decorative divider
+    gum style --foreground $CYAN --align center --bold \
+        "░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░"
+
+    # Fun ASCII art with figlet if available
+    if command -v figlet &> /dev/null && command -v lolcat &> /dev/null; then
+        figlet -f small "ADVENTURE TIME" | lolcat -f
+    elif command -v figlet &> /dev/null; then
+        gum style --foreground $PINK --align center --bold \
+            "$(figlet -f small 'ADVENTURE TIME')"
+    else
+        # Fallback ASCII art
+        gum style --foreground $PINK --align center --bold \
+            "╔══════════════════════════════════════╗" \
+            "║    A D V E N T U R E   T I M E      ║" \
+            "╚══════════════════════════════════════╝"
+    fi
+
+    # Bottom divider
+    gum style --foreground $CYAN --align center --bold \
+        "▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒"
+
+    # Game count badge
+    echo
+    gum style \
+        --foreground $YELLOW \
+        --background 234 \
+        --border-foreground $GREEN \
+        --border rounded \
+        --align center \
+        --width 45 \
+        --margin "0 0" \
+        --padding "0 2" \
+        --bold \
+        "◆ ◇ ◆ LIBRARY STATUS ◆ ◇ ◆" \
+        "[ $total_games GAMES LOADED ]"
+}
+
+# Removed complex info display - just launch directly
+
+launch_game() {
+    local game="$1"
+    local title="$2"
+    local ext="${game##*.}"
+
+    case "$ext" in
+        z[0-9]|zblorb)
+            # Z-Machine games (including Z-Machine in Blorb containers)
+            if command -v frotz &> /dev/null; then
+                clear
+                # Nice launch animation
+                gum style --foreground $GREEN --border-foreground $CYAN \
+                    --border rounded --align center --width 60 --padding "1 2" \
+                    "🎮 Launching Adventure 🎮" \
+                    "" \
+                    "$title"
+                echo
+                gum spin --spinner dot --title "Loading game world..." -- sleep 0.5
+                echo
+                gum style --foreground $YELLOW --align center --italic \
+                    "✨ Type 'help' for commands • 'save' to save progress ✨"
+                echo
+                sleep 0.8
+                clear
+                frotz "$game"
+            else
+                gum style --foreground $RED --border rounded --padding "1 2" --align center \
+                    "❌ Frotz not installed" "" "Run ./install.sh to set up dependencies"
+            fi
+            ;;
+        gblorb|ulx|blorb)
+            # Glulx games
+            if command -v glulxe &> /dev/null; then
+                clear
+                gum style --foreground $GREEN --border-foreground $CYAN \
+                    --border rounded --align center --width 60 --padding "1 2" \
+                    "🎮 Launching Adventure 🎮" \
+                    "" \
+                    "$title"
+                echo
+                gum spin --spinner dot --title "Loading game world..." -- sleep 0.5
+                echo
+                gum style --foreground $YELLOW --align center --italic \
+                    "✨ Type 'help' for commands • 'save' to save progress ✨"
+                echo
+                sleep 0.8
+                clear
+                glulxe "$game"
+            else
+                gum style --foreground $RED --border rounded --padding "1 2" --align center \
+                    "❌ Glulxe not installed" "" "Run ./install.sh to set up dependencies"
+            fi
+            ;;
+        t3)
+            # TADS games
+            if command -v qtads &> /dev/null; then
+                clear
+                gum style --foreground $GREEN --border-foreground $CYAN \
+                    --border rounded --align center --width 60 --padding "1 2" \
+                    "🎮 Launching Adventure 🎮" \
+                    "" \
+                    "$title"
+                echo
+                gum spin --spinner dot --title "Loading game world..." -- sleep 0.5
+                echo
+                sleep 0.8
+                clear
+                qtads "$game"
+            elif command -v frobtads &> /dev/null; then
+                clear
+                gum style --foreground $GREEN --border-foreground $CYAN \
+                    --border rounded --align center --width 60 --padding "1 2" \
+                    "🎮 Launching Adventure 🎮" \
+                    "" \
+                    "$title"
+                echo
+                gum spin --spinner dot --title "Loading game world..." -- sleep 0.5
+                echo
+                sleep 0.8
+                clear
+                frobtads "$game"
+            else
+                gum style --foreground $RED --border rounded --padding "1 2" --align center \
+                    "❌ TADS interpreter not installed" "" "Run ./install.sh to set up dependencies"
+            fi
+            ;;
+    esac
+}
+
+show_game_list() {
+    # Use cached games from main()
+    local games=("$@")
+
+    if [[ ${#games[@]} -eq 0 ]]; then
+        echo
+        gum style --foreground $YELLOW --border-foreground $RED \
+            --border double --padding "2 3" --align center --width 50 \
+            "📭 No Games Found" \
+            "" \
+            "Directory:" \
+            "$IF_DIR" \
+            "" \
+            "🎯 Add some game files:" \
+            ".z5, .zblorb, .ulx, .gblorb" \
+            "" \
+            "Then run this script again!"
+        echo
+        exit 1
+    fi
+
+    # Create simple game list with nice titles, deduplicating by base name
+    local options=()
+    local -A file_map
+    local -A seen_games
+
+    for game in "${games[@]}"; do
+        local title=$(get_nice_title "$game")
+        local basename_no_ext=$(basename "$game" | sed 's/\.[^.]*$//')
+
+        # Skip if we've already seen this game (different format)
+        if [[ ! -v "seen_games[$basename_no_ext]" ]]; then
+            options+=("$title")
+            file_map["$title"]="$game"
+            seen_games[$basename_no_ext]=1
+        fi
+    done
+    options+=("❌ Exit")
+
+    # Add a decorative separator before the list
+    echo
+    gum style --foreground $PINK --align center --bold \
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    gum style --foreground $PURPLE --align center \
+        "◈ ◈ ◈  Scroll to browse  •  Enter to play  ◈ ◈ ◈"
+    gum style --foreground $PINK --align center --bold \
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo
+
+    local choice=$(gum choose \
+        --header "🎲 Select your adventure:" \
+        --header.foreground $PINK \
+        --cursor "▶▶ " \
+        --cursor.foreground $YELLOW \
+        --selected.foreground $CYAN \
+        --selected.background 235 \
+        --selected.bold \
+        --height 20 \
+        "${options[@]}")
+
+    if [[ "$choice" == "❌ Exit" ]]; then
+        echo
+        gum style --foreground $PINK --border-foreground $PURPLE \
+            --border rounded --align center --width 40 --padding "1 2" \
+            "✨ Thanks for playing! ✨" \
+            "" \
+            "🎮 Until next adventure... 🎲"
+        echo
+        exit 0
+    fi
+
+    # Launch selected game directly with title
+    if [[ -n "$choice" ]]; then
+        local selected_file="${file_map[$choice]}"
+        if [[ -n "$selected_file" ]]; then
+            launch_game "$selected_file" "$choice"
+        fi
+    fi
+}
+
+main() {
+    # Cache games list to avoid multiple finds
+    local games=($(find_games))
+    local game_count=${#games[@]}
+
+    show_header "$game_count"
+    echo
+    show_game_list "${games[@]}"
+}
+
+# Handle command line arguments
+case "${1:-}" in
+    --help|-h)
+        echo "🎮 Interactive Fiction Library"
+        echo "Usage: $0 [--help]"
+        echo
+        echo "A simple, beautiful IF game launcher"
+        echo "Games directory: $IF_DIR"
+        echo "Supported: .z[0-9], .zblorb, .gblorb, .ulx, .blorb, .t3"
+        echo
+        echo "First time setup: run ./install.sh"
+        ;;
+    *)
+        main
+        ;;
+esac

@@ -1,0 +1,30 @@
+# Save files and user data
+games/saves/*
+games/.game_stats
+games/.recent_plays
+games/.play_stats
+games/.recent_games
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
