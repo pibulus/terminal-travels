@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# 🎮 Interactive Fiction Library
+# 🎮 Terminal Travels
 # A simple, beautiful game launcher for classic IF games
 
 set -euo pipefail
@@ -298,7 +298,7 @@ main() {
 # Handle command line arguments
 case "${1:-}" in
     --help|-h)
-        echo "🎮 Interactive Fiction Library"
+        echo "🎮 Terminal Travels"
         echo "Usage: $0 [--help]"
         echo
         echo "A simple, beautiful IF game launcher"

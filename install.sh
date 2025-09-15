@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# 🎮 IF Library Installation Script
-# Auto-installs dependencies and sets up the Interactive Fiction Library
+# 🎮 Terminal Travels Installation Script
+# Auto-installs dependencies and sets up Terminal Travels
 
 set -euo pipefail
 
@@ -143,28 +143,28 @@ create_launcher_alias() {
     fi
 
     if [[ -n "$shell_rc" ]]; then
-        local alias_line="alias if-library='$SCRIPT_DIR/if-library'"
+        local alias_line="alias terminal-travels='$SCRIPT_DIR/terminal-travels'"
 
         # Check if alias already exists
-        if ! grep -q "alias if-library=" "$shell_rc" 2>/dev/null; then
-            echo -e "${CYAN}Adding 'if-library' command to $shell_rc...${NC}"
+        if ! grep -q "alias terminal-travels=" "$shell_rc" 2>/dev/null; then
+            echo -e "${CYAN}Adding 'terminal-travels' command to $shell_rc...${NC}"
             echo >> "$shell_rc"
-            echo "# IF Library launcher" >> "$shell_rc"
+            echo "# Terminal Travels launcher" >> "$shell_rc"
             echo "$alias_line" >> "$shell_rc"
             echo -e "${GREEN}✅ Added! Restart your terminal or run: source $shell_rc${NC}"
         else
             echo -e "${YELLOW}Alias already exists in $shell_rc${NC}"
         fi
     else
-        echo -e "${YELLOW}Couldn't detect shell config. You can run: $SCRIPT_DIR/if-library${NC}"
+        echo -e "${YELLOW}Couldn't detect shell config. You can run: $SCRIPT_DIR/terminal-travels${NC}"
     fi
 }
 
 launch_library() {
-    echo -e "${GREEN}🚀 Launching IF Library...${NC}"
+    echo -e "${GREEN}🚀 Launching Terminal Travels...${NC}"
     echo
     sleep 1
-    "$SCRIPT_DIR/if-library"
+    "$SCRIPT_DIR/terminal-travels"
 }
 
 main() {
@@ -203,7 +203,7 @@ main() {
         echo -e "${BLUE}Rechecking dependencies...${NC}"
         if ! check_all_dependencies; then
             echo -e "${YELLOW}Some dependencies may still be missing. The library may not work fully.${NC}"
-            echo "You can still try to run it manually: $SCRIPT_DIR/if-library"
+            echo "You can still try to run it manually: $SCRIPT_DIR/terminal-travels"
             read -p "Continue anyway? [y/N] " -n 1 -r
             echo
             if [[ ! $REPLY =~ ^[Yy]$ ]]; then
@@ -219,15 +219,15 @@ main() {
     echo
     echo -e "${GREEN}Done. Everything's ready.${NC}"
     echo
-    echo -e "${CYAN}Run 'if-library' to play${NC}"
-    echo -e "${CYAN}Or just: $SCRIPT_DIR/if-library${NC}"
+    echo -e "${CYAN}Run 'terminal-travels' to play${NC}"
+    echo -e "${CYAN}Or just: $SCRIPT_DIR/terminal-travels${NC}"
     echo
 
     # Ask if user wants to launch now
     read -p "Launch it now? [Y/n] " -n 1 -r
     echo
     if [[ $REPLY =~ ^[Nn]$ ]]; then
-        echo "Cool. Run 'if-library' whenever."
+        echo "Cool. Run 'terminal-travels' whenever."
         exit 0
     else
         launch_library
@@ -237,10 +237,10 @@ main() {
 # Handle command line arguments
 case "${1:-}" in
     --help|-h)
-        echo "🎮 IF Library Installer"
+        echo "🎮 Terminal Travels Installer"
         echo "Usage: $0 [--help]"
         echo
-        echo "Automatically installs dependencies and sets up the IF Library"
+        echo "Automatically installs dependencies and sets up Terminal Travels"
         echo "Supported systems: macOS, Linux"
         echo
         echo "Dependencies installed:"

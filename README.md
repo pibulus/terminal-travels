@@ -1,4 +1,4 @@
-# IF Library
+# Terminal Travels
 
 ### 15 free text adventures + a terminal launcher with soul
 
@@ -31,8 +31,8 @@ So I bundled the best FREE games (no legal grey areas here), wrote a nice launch
 ## 💾 Install & Run
 
 ```bash
-git clone https://github.com/pibulus/my-if-library
-cd my-if-library
+git clone https://github.com/pibulus/terminal-travels
+cd terminal-travels
 ./install.sh
 ```
 
@@ -40,14 +40,14 @@ The installer detects your OS, grabs dependencies (gum, figlet, lolcat, frotz, g
 
 After install, run anytime with:
 ```bash
-if-library
+terminal-travels
 ```
 
 ---
 
 ## 🌈 The Launcher Experience
 
-When you type `if-library`, you get a rainbow-gradient title, cyan selection highlights, and a clean menu of games with custom emojis. Navigate with arrow keys, hit enter to play. The launcher remembers your last played game and shows loading animations while games boot up.
+When you type `terminal-travels`, you get a rainbow-gradient title, cyan selection highlights, and a clean menu of games with custom emojis. Navigate with arrow keys, hit enter to play. The launcher remembers your last played game and shows loading animations while games boot up.
 
 ```
 ╭─────────────────────────────────────────────╮
@@ -154,14 +154,14 @@ The launcher auto-detects new games.
 <summary><b>Project Structure</b></summary>
 
 ```
-my-if-library/
-├── install.sh       # Smart installer
-├── if-library       # The launcher
+terminal-travels/
+├── install.sh          # Smart installer
+├── terminal-travels    # The launcher
 ├── games/
-│   ├── z-machine/   # .z3/.z5/.z8 files
-│   ├── glulx/       # .gblorb/.ulx files
-│   └── tads/        # .t3 files
-└── README.md        # You are here
+│   ├── z-machine/      # .z3/.z5/.z8 files
+│   ├── glulx/          # .gblorb/.ulx files
+│   └── tads/           # .t3 files
+└── README.md           # You are here
 ```
 </details>
 
