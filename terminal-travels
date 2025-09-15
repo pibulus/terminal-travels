@@ -20,6 +20,120 @@ readonly GREEN=120     # Success
 readonly PINK=205      # Retro accent
 readonly BLUE=33       # Info
 
+# Music control
+MUSIC_PID=""
+MUSIC_PLAYING=false
+MUSIC_STATION="Groove Salad"  # Current station
+MUSIC_URL="https://somafm.com/groovesalad.pls"  # Current URL
+
+# Station list (simplified from your radio.sh)
+declare -A STATIONS=(
+    ["🥗 Groove Salad"]="https://somafm.com/groovesalad.pls"
+    ["🌌 Drone Zone"]="https://somafm.com/dronezone.pls"
+    ["🕵️ Secret Agent"]="https://somafm.com/secretagent.pls"
+    ["🌆 Underground 80s"]="https://somafm.com/u80s.pls"
+    ["🚀 Deep Space One"]="https://somafm.com/deepspaceone.pls"
+    ["🎸 Indie Pop Rocks"]="https://somafm.com/indiepop.pls"
+    ["🌿 Lush"]="https://somafm.com/lush.pls"
+    ["🎹 Beat Blender"]="https://somafm.com/beatblender.pls"
+)
+
+# Cleanup function
+cleanup() {
+    if [[ -n "$MUSIC_PID" ]] && kill -0 "$MUSIC_PID" 2>/dev/null; then
+        kill "$MUSIC_PID" 2>/dev/null
+    fi
+}
+trap cleanup EXIT
+
+# Music functions
+start_music() {
+    if ! command -v mpv &> /dev/null; then
+        return 1
+    fi
+
+    # Kill any existing music
+    stop_music
+
+    # Start selected station in background
+    mpv --no-video --really-quiet "$MUSIC_URL" &>/dev/null &
+    MUSIC_PID=$!
+    MUSIC_PLAYING=true
+}
+
+change_station() {
+    local station="$1"
+    local url="$2"
+
+    MUSIC_STATION="$station"
+    MUSIC_URL="$url"
+
+    if $MUSIC_PLAYING; then
+        stop_music
+        start_music
+        echo
+        gum style --foreground $GREEN --align center "♫ Now playing: $station"
+        sleep 1
+    fi
+}
+
+stop_music() {
+    if [[ -n "$MUSIC_PID" ]] && kill -0 "$MUSIC_PID" 2>/dev/null; then
+        kill "$MUSIC_PID" 2>/dev/null
+        MUSIC_PID=""
+    fi
+    MUSIC_PLAYING=false
+}
+
+toggle_music() {
+    if $MUSIC_PLAYING; then
+        stop_music
+        echo
+        gum style --foreground $YELLOW --align center "♪ Music stopped"
+        sleep 0.5
+    else
+        if start_music; then
+            echo
+            gum style --foreground $GREEN --align center "♫ Now playing: $MUSIC_STATION"
+            sleep 1
+        else
+            echo
+            gum style --foreground $RED --align center "❌ mpv not installed - can't play music"
+            sleep 1
+        fi
+    fi
+}
+
+select_station() {
+    echo
+    gum style --foreground $CYAN --align center --bold "🎵 Select Radio Station 🎵"
+    echo
+
+    local stations=()
+    for station in "${!STATIONS[@]}"; do
+        if [[ "$station" == *"$MUSIC_STATION"* ]]; then
+            stations+=("$station ✓")
+        else
+            stations+=("$station")
+        fi
+    done
+
+    local choice=$(gum choose \
+        --header "Pick your vibe:" \
+        --header.foreground $PINK \
+        --cursor "▶ " \
+        --cursor.foreground $YELLOW \
+        --selected.foreground $CYAN \
+        "${stations[@]}" \
+        "↩ Back to games")
+
+    if [[ "$choice" != "↩ Back to games" ]] && [[ -n "$choice" ]]; then
+        # Remove the checkmark if present
+        choice="${choice% ✓}"
+        change_station "$choice" "${STATIONS[$choice]}"
+    fi
+}
+
 # Simple game titles - just what we need for display
 get_nice_title() {
     local file="$1"
@@ -98,8 +212,15 @@ show_header() {
     gum style --foreground $CYAN --align center --bold \
         "▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒▓█▓▒░▒"
 
-    # Game count badge
+    # Game count badge with music status
     echo
+    local music_status=""
+    if $MUSIC_PLAYING; then
+        # Show just the emoji and name without "Groove" or other prefixes
+        local short_name="${MUSIC_STATION#* }"
+        music_status=" | ♫ $short_name"
+    fi
+
     gum style \
         --foreground $YELLOW \
         --background 234 \
@@ -111,7 +232,7 @@ show_header() {
         --padding "0 2" \
         --bold \
         "◆ ◇ ◆ LIBRARY STATUS ◆ ◇ ◆" \
-        "[ $total_games GAMES LOADED ]"
+        "[ $total_games GAMES LOADED$music_status ]"
 }
 
 # Removed complex info display - just launch directly
@@ -242,6 +363,17 @@ show_game_list() {
             seen_games[$basename_no_ext]=1
         fi
     done
+
+    # Add music controls only if mpv is available
+    if command -v mpv &> /dev/null; then
+        if $MUSIC_PLAYING; then
+            options+=("♫ Stop Music")
+            options+=("🎵 Change Station (now: ${MUSIC_STATION#* })")
+        else
+            options+=("♪ Turn Music On")
+        fi
+    fi
+
     options+=("❌ Exit")
 
     # Add a decorative separator before the list
@@ -274,6 +406,16 @@ show_game_list() {
             "🎮 Until next adventure... 🎲"
         echo
         exit 0
+    elif [[ "$choice" == "♫ Stop Music" ]] || [[ "$choice" == "♪ Turn Music On" ]]; then
+        toggle_music
+        # Re-run the menu
+        show_game_list "${games[@]}"
+        return
+    elif [[ "$choice" == "🎵 Change Station"* ]]; then
+        select_station
+        # Re-run the menu
+        show_game_list "${games[@]}"
+        return
     fi
 
     # Launch selected game directly with title
@@ -289,6 +431,11 @@ main() {
     # Cache games list to avoid multiple finds
     local games=($(find_games))
     local game_count=${#games[@]}
+
+    # Auto-start music if mpv is available
+    if command -v mpv &> /dev/null; then
+        start_music
+    fi
 
     show_header "$game_count"
     echo

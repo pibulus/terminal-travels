@@ -64,7 +64,7 @@ install_macos_dependencies() {
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     fi
 
-    local packages=("gum" "figlet" "lolcat" "frotz" "glulxe")
+    local packages=("gum" "figlet" "lolcat" "frotz" "glulxe" "mpv")
 
     for package in "${packages[@]}"; do
         echo -e "${CYAN}Getting $package...${NC}"
@@ -83,7 +83,7 @@ install_linux_dependencies() {
     if command -v apt &> /dev/null; then
         echo -e "${CYAN}Using apt (Debian/Ubuntu)...${NC}"
         sudo apt update
-        sudo apt install -y gum figlet lolcat frotz glulxe || echo -e "${YELLOW}Warning: Some packages may not be available${NC}"
+        sudo apt install -y gum figlet lolcat frotz glulxe mpv || echo -e "${YELLOW}Warning: Some packages may not be available${NC}"
     elif command -v yum &> /dev/null; then
         echo -e "${CYAN}Using yum (RHEL/CentOS)...${NC}"
         sudo yum install -y figlet || echo -e "${YELLOW}Note: Some packages need manual installation${NC}"
