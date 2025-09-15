@@ -347,11 +347,24 @@ show_game_list() {
         exit 1
     fi
 
-    # Create simple game list with nice titles, deduplicating by base name
+    # Create menu options starting with music controls
     local options=()
     local -A file_map
     local -A seen_games
 
+    # Add music controls at the top if mpv is available
+    if command -v mpv &> /dev/null; then
+        if $MUSIC_PLAYING; then
+            options+=("♫ Stop Music")
+            options+=("🎵 Change Station (now: ${MUSIC_STATION#* })")
+        else
+            options+=("♪ Turn Music On")
+        fi
+        # Add separator after music controls
+        options+=("───────────────────────────────")
+    fi
+
+    # Then add the game list
     for game in "${games[@]}"; do
         local title=$(get_nice_title "$game")
         local basename_no_ext=$(basename "$game" | sed 's/\.[^.]*$//')
@@ -363,16 +376,6 @@ show_game_list() {
             seen_games[$basename_no_ext]=1
         fi
     done
-
-    # Add music controls only if mpv is available
-    if command -v mpv &> /dev/null; then
-        if $MUSIC_PLAYING; then
-            options+=("♫ Stop Music")
-            options+=("🎵 Change Station (now: ${MUSIC_STATION#* })")
-        else
-            options+=("♪ Turn Music On")
-        fi
-    fi
 
     options+=("❌ Exit")
 
@@ -414,6 +417,10 @@ show_game_list() {
     elif [[ "$choice" == "🎵 Change Station"* ]]; then
         select_station
         # Re-run the menu
+        show_game_list "${games[@]}"
+        return
+    elif [[ "$choice" == "───────────────────────────────" ]]; then
+        # Separator selected, just re-show menu
         show_game_list "${games[@]}"
         return
     fi
