@@ -28,3 +28,5 @@ Thumbs.db
 *.swp
 *.swo
 *~
+# Launch Arsenal working file — local hints, not shipped
+.launch-hints.yaml
