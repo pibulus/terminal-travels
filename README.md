@@ -2,6 +2,8 @@
 
 ### 15 free text adventures + a terminal launcher with soul
 
+![Terminal Travels interactive fiction launcher with rainbow ASCII banner and SomaFM radio](screenshots/hero.png)
+
 ## Why this exists
 
 Interactive fiction is scattered across ancient FTP servers, university archives, and random corners of the internet. Getting these games to run means wrestling with different interpreters, finding compatible versions, and navigating 40 years of file formats.
