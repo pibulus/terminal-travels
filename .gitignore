@@ -30,3 +30,6 @@ Thumbs.db
 *~
 # Launch Arsenal working file — local hints, not shipped
 .launch-hints.yaml
+
+# Local agent & ops notes (untracked on GitHub)
+GLOSSARY.md
